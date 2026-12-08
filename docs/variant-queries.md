@@ -39,7 +39,7 @@ in the _EIF4A1_ eukaryotic translation initiation factor 4A1.
 	{
 	    "$schema":"beaconRequestBody.json",
 	    "meta": {
-	        "apiVersion": "2.0",
+	        "apiVersion": "2.3",
 	        "requestedSchemas": [
 	            {
 	                "entityType": "genomicVariation",
