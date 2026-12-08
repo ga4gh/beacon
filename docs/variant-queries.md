@@ -43,7 +43,7 @@ in the _EIF4A1_ eukaryotic translation initiation factor 4A1.
 	        "requestedSchemas": [
 	            {
 	                "entityType": "genomicVariation",
-	                "schema:": "https://raw.githubusercontent.com/ga4gh-beacon/beacon-v2/main/models/json/beacon-v2-default-model/genomicVariations/defaultSchema.json"
+	                "schema:": "https://raw.githubusercontent.com/ga4gh/beacon/main/models/json/beacon-v2-default-model/genomicVariations/defaultSchema.json"
 	            }
 	        ]
 	    },
@@ -129,13 +129,13 @@ parameters.
 
 	```
 	{
-	    "$schema":"https://raw.githubusercontent.com/ga4gh-beacon/beacon-v2/main/framework/json/requests/beaconRequestBody.json",
+	    "$schema":"https://raw.githubusercontent.com/ga4gh/beacon/main/framework/json/requests/beaconRequestBody.json",
 	    "meta": {
 	        "apiVersion": "2.0",
 	        "requestedSchemas": [
 	            {
 	                "entityType": "genomicVariation",
-	                "schema:": "https://raw.githubusercontent.com/ga4gh-beacon/beacon-v2/main/models/json/beacon-v2-default-model/genomicVariations/defaultSchema.json"
+	                "schema:": "https://raw.githubusercontent.com/ga4gh/beacon/main/models/json/beacon-v2-default-model/genomicVariations/defaultSchema.json"
 	            }
 	        ]
 	    },
@@ -184,6 +184,38 @@ a positional translation is being applied.
 
 	```
 	?geneId=EIF4A1&variantMaxLength=1000000&variantType=DEL
+	```
+
+
+=== "Beacon v2 POST for `geneId` (deletion CNV)"
+
+	```
+	{
+	    "$schema":"https://raw.githubusercontent.com/ga4gh/beacon/main/framework/json/requests/beaconRequestBody.json",
+	    "meta": {
+	        "apiVersion": "2.0",
+	        "requestedSchemas": [
+	            {
+	                "entityType": "genomicVariation",
+	                "schema:": "https://raw.githubusercontent.com/ga4gh/beacon/main/models/json/beacon-v2-default-model/genomicVariations/defaultSchema.json"
+	            }
+	        ]
+	    },
+	    "query": {
+	        "requestParameters": {
+	            "g_variant":
+	                "geneId": "EIF4A1",
+	                "variantType": "EFO:0030067",
+                  "variantMaxLength": 1000000
+		    	}
+	      }
+	    },
+	    "requestedGranularity": "record",
+	    "pagination": {
+	        "skip": 0,
+	        "limit": 5
+	    }
+	}
 	```
 
 
@@ -241,13 +273,13 @@ larger than approx. 5Mb (operational definitions of focality vary between 1 and 
 
 	```json
 	{
-	    "$schema":"https://raw.githubusercontent.com/ga4gh-beacon/beacon-v2/main/framework/json/requests/beaconRequestBody.json",
+	    "$schema":"https://raw.githubusercontent.com/ga4gh/beacon/main/framework/json/requests/beaconRequestBody.json",
 	    "meta": {
 	        "apiVersion": "2.0",
 	        "requestedSchemas": [
 	            {
 	                "entityType": "genomicVariation",
-	                "schema:": "https://raw.githubusercontent.com/ga4gh-beacon/beacon-v2/main/models/json/beacon-v2-default-model/genomicVariations/defaultSchema.json"
+	                "schema:": "https://raw.githubusercontent.com/ga4gh/beacon/main/models/json/beacon-v2-default-model/genomicVariations/defaultSchema.json"
 	            }
 	        ]
 	    },
