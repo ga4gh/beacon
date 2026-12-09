@@ -8,7 +8,7 @@ models, _i.e._ the discovery - and potential retrieval - of data from different
 organisational and geographic locations using shared standards.
 
 <figure markdown>
-![Beacon v2 Cartoon](img/Beacon-Networks-v2-graphics/Beacon-Networks-v2-graphics-Michael.003.png){: style="width: 600px; margin-top: -30px; margin-bottom: -30px;" }
+![Beacon v2 Cartoon](img/Beacon-cartoon-no-version.png){: style="width: 600px; margin-top: -30px; margin-bottom: -30px;" }
 </figure>
 <div class="figcaption"><b>Concept behind the Beacon specification</b> The protocol defines a framework
   for queries potentially containing genomic, phenotypic, clinical and techmical parameters.
