@@ -1,4 +1,4 @@
-## Registry Server
+<!-- ## Registry Server
 
 The Beacon registry server, hosted through the European Genome-Phenome Archive, monitors
 a number of implementations of the Beacon v2 protocol by various organisations actively involved
@@ -6,12 +6,13 @@ in Beacon protocol development.
 
 ##### Link: [Beacon v2 GA4GH Approval Registry](https://ga4gh-approval-service-registry-demo.ega-archive.org)
 
+ -->
 ## Example Implementations
 
-### Progenetix API
+### `bycon` API
 
 The Progenetix database and cancer genomic information resource contains genome profiles
-of more than 140000 individual cancer genome screening experiments, with the majority
+of more than 240000 individual cancer genome screening experiments, with the majority
 representing results from genomic copy number assessment studies. With its
 Beacon<span style="color: red; font-weight: 800;"><sup>+</sup></span> forward-looking test
 implementation, since 2016 Progenetix has been developing concepts for Beacon protocol extensions
