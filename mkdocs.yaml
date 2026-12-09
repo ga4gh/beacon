@@ -15,8 +15,8 @@ repo_models_icon: " [:fontawesome-brands-github:](https://github.com/ga4gh/beaco
 
 nav:
     - Introducing Beacon: 
+        - About Beacon: /
         - Overview:
-            - About Beacon: /
             - Beacon Types: beacon-flavours
             - Security: security
             - Beacon Networks: networks
