@@ -1,6 +1,6 @@
 # Repository and Branch Organization
 
-The development of Beacon code and documentation happens in the [`beacon-v2` repository](https://github.com/ga4gh/beacon).
+The development of Beacon code and documentation happens in the [`beacon` repository](https://github.com/ga4gh/beacon).
 
 [![Branch Structure](img/Beacon2API_branch_decision_tree.png)](img/Beacon2API_branch_decision_tree.png)
 
@@ -17,9 +17,11 @@ The `develop` branch is the branch used for development, it reflects the current
 
 ### `website-docs`
 
-This branch is used to maintain the website at <https://docs.genomebeacons.org>. The relevant files consists of anything under `/docs` as well as the configuration file (`/mkdocs.yaml`) and the workflow file for processing the pages under `/.github/workflows/mk-beacon-docs.yaml`.
+This branch is used to maintain the website at <https://docs.genomebeacons.org>. The relevant files consists of anything under `/docs` as well as the configuration file (`/mkdocs.yaml`) and the workflow file for processing the pages under `/.github/workflows/documentation.yaml`.
 
 Changes to the Markdown files in the `/docs` directory (and its children) will initiate the processing of the workflow file; updating of the website than may take some minutes.
+
+Since December 2026 the project uses the [Zensical](https://zensical.org) build system.
 
 ### `gh-pages`
 

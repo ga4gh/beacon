@@ -1,17 +1,21 @@
 :root {
   --md-accent-fg-color: #076d63;
   font-size: 1.2em;
-
 }
 
 .md-grid {
   max-width: 1200px; 
 }
 
+.md-header {
+    background-color: #076d63;
+    color: #FFFFFF;
+}
+
 .md-header__source {
     background-image: url("/img/elixir-white-48x36.png");
     background-repeat: no-repeat;
-    background-position: right;   
+    background-position: right;
 }
 
 div.figcaption {
@@ -31,12 +35,9 @@ div.figcaption {
     margin-bottom: 0.2em;
 }
 
-
 h2 {
     color: var(--md-accent-fg-color);
-/*    border-top:  var(--md-accent-fg-color) thin solid;
-    border-bottom:  var(--md-accent-fg-color) thin solid;
-*/}
+}
 
 div.tabbed-set {
     background-color:  #fafafa;

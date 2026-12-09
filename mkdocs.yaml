@@ -39,18 +39,17 @@ nav:
             - Others: other-implementations
         - Standards Integration: formats-standards
         - Filters: filters
-        - Beacon Components:
-            - Framework: framework  
-            - Beacon Data Model: models
-            - Default Schemas:
-               - Analyses: schemas-md/analyses_defaultSchema
-               - Biosamples: schemas-md/biosamples_defaultSchema
-               - Cohorts: schemas-md/cohorts_defaultSchema
-               - Datasets: schemas-md/datasets_defaultSchema
-               - Genomic Variations: schemas-md/genomicVariations_defaultSchema
-               - Individuals: schemas-md/individuals_defaultSchema
-               - Runs: schemas-md/runs_defaultSchema
-            - Terms List: schemas-md/beacon_terms
+        - Framework: framework  
+        - Beacon Data Model: models
+        - Default Schemas:
+            - Terms Index: schemas-md/beacon_terms
+            - Analyses: schemas-md/analyses_defaultSchema
+            - Biosamples: schemas-md/biosamples_defaultSchema
+            - Cohorts: schemas-md/cohorts_defaultSchema
+            - Datasets: schemas-md/datasets_defaultSchema
+            - Genomic Variations: schemas-md/genomicVariations_defaultSchema
+            - Individuals: schemas-md/individuals_defaultSchema
+            - Runs: schemas-md/runs_defaultSchema
     - Beacon Development:
         - How to Contribute: contribute
         - Repository and Branch Organization: code-organization
@@ -64,7 +63,6 @@ extra_css: [css/theme_overrides.css]
 plugins:
   - search
   - macros
-  - mermaid2
 
 markdown_extensions:
     - toc:

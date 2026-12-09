@@ -5,6 +5,17 @@ of the Beacon project site(s) as well as with overarching repository organizatio
 
 ## Changes
 
+### 2026-12-08: Documentation pages now built using [Zensical](https://zensical.org)
+
+Since December 2026 the project uses the [Zensical](https://zensical.org) build
+system, built on the previous _mkdocs-material_ version.
+
+### 2026-11-30: Move to `github.com/ga4gh/beacon`
+
+In line with a progressive consolidation of GA4GH projects we have transferred
+the main Beacon repository from _github.com/ga4gh-beacon/beacon-v2_ to
+[_github.com/ga4gh/beacon_](https://github.com/ga4gh/beacon).
+
 ### 2024-12-13: Beacon Version 2.1.1 Released
 
 A new Beacon version was released on Dec 13, 2024. While this is a minor point
@@ -128,13 +139,13 @@ to `beacon-v2`.
 * Added `mkdocs-mermaid2-plugin` both to `mkdocs.yaml` and to github workflows.
 * Moved Schemas (Markdown Tables) and Terms List from main navigation to `Beacon Compoments/Models`
 * Reorganization of navigation
-* Added pages: [Tips for Implementers](_tips-for-implementers.md)
+* Added pages: _Tips for Implementers_
 
 ### 2022-03-21: Reorganization of navigation
 
 * Reorganization of navigation
 * Deleted page `implement-and-deploy.md`
-* Added pages: [What is Beacon](what-is-beacon-v2.md) and [Implementation options](implementations-options.md)
+* Added pages: _What is Beacon_ and [Implementation options](implementations-options.md)
 * [Filters](filters.md) Page Updated
 
 ### 2022-03-18: Macros and Variables for Documentation pages
