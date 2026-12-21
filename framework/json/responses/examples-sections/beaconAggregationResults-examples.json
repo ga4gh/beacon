@@ -193,7 +193,6 @@
         {
             "aggregationTerms": [
                 {
-                    "description": "Age of onset of the disease addressed in the data. The aggregation of age values has been peformed on splits for the indicated age ranges. The number of individuals with unknown or older age of onset is included as a separate category.",
                     "id": "AgeOfOnset",
                     "sorted": true
                 }
@@ -241,22 +240,11 @@
         {
             "aggregationTerms": [
                 {
-                    "description": "Number of individuals with follow-up data.",
                     "id": "followupIndividuals"
                 }
             ],
             "anyValueCount": 3456,
             "requestId": "aggr5"
-        },
-        {
-            "aggregationTerms": [
-                {
-                    "description": "Number of distinct biosample ids, used to indicate the number of biosamples.",
-                    "id": "biosampleIds"
-                }
-            ],
-            "distinctValuesCount": 243062,
-            "requestId": "aggr6"
         }
     ]
 }

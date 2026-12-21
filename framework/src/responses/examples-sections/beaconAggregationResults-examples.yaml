@@ -15,7 +15,10 @@ examples:
         names: ["unknown"]
         count: 11
 
-# /individuals - counting how many individuals have each of the selected diagnoses in the matched data. If one individual has multiple diagnoses, they will be counted in each of the respective categories.
+# /individuals - counting how many individuals have each of the selected diagnoses
+# in the matched data.
+# If one individual has multiple diagnoses, they will be counted in each of the
+# respective categories.
   - requestId: aggr2
     aggregationTerms:
       - id: selectedDiagnoses
@@ -69,11 +72,6 @@ examples:
   - requestId: aggr4
     aggregationTerms:
       - id: AgeOfOnset
-        description: >-
-          Age of onset of the disease addressed in the data. The aggregation of
-          age values has been peformed on splits for the indicated age ranges.
-          The number of individuals with unknown or older age of onset is included
-          as a separate category.
         sorted: True
     categoriesAndValues:
       - ids: ["[P0D, P18M)"]
@@ -92,15 +90,5 @@ examples:
   - requestId: aggr5
     aggregationTerms:
       - id: followupIndividuals
-        description: >-
-          Number of individuals with follow-up data.
     anyValueCount: 3456
-
-  - requestId: aggr6
-    aggregationTerms:
-      - id: biosampleIds
-        description: >-
-          Number of distinct biosample ids, used to indicate the number of
-          biosamples.
-    distinctValuesCount: 243062
 

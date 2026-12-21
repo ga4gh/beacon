@@ -11,7 +11,7 @@ $defs:
   AggregationResultsInstance:
     description: >-
       Summary data from results, with distributions of values (or value combinations)
-      for one or more concepts.
+      for one (or more) concept(s).
 
       Each summary is identified by an `id`, `label`, `description`, and a list
       of one or more `concepts`. An an optional `sorted` property can indicate
@@ -20,7 +20,7 @@ $defs:
 
       Each of the `concepts` describes the scope (entity; `individual`, `biosample`
       ...), the property aggregated on, and optional `terms` or `splits` for
-      selection or binning of the property values.
+      selection or binning of the aggregated values.
     type: object
     properties:
       requestId:
@@ -40,8 +40,6 @@ $defs:
         type: array
         items:
           $ref: "#/$defs/AggregationCategoriesResult"
-      distinctValuesCount:
-          $ref: "#/$defs/DistinctValuesCount"
       anyValueCount:
           $ref: "#/$defs/AnyValueCount"
 
@@ -49,7 +47,6 @@ $defs:
       - aggregationTerms
       - anyOf:
           - categoriesAndValues
-          - distinctValuesCount
           - anyValueCount
 
     additionalItems: True
@@ -118,15 +115,6 @@ $defs:
       - count
     additionalItems: True
 
-  DistinctValuesCount:
-    description: >-
-      The number of distinct values for the aggregated concept(s) in the
-      matched data. This can e.g. be used to represent the number of all
-      distinct `biosample.id` values to report the number of distinct biosamples
-      in the matched data.
-    type: integer
-    minimum: 0
-
   AnyValueCount:
     description: >-
       The number of any value for the the aggregated concept(s) in the
@@ -136,6 +124,7 @@ $defs:
       individuals with a reported `followupTime` value, regardless of the
       value), or of samples which have values for combined properties (e.g.
       all individuals with `followupTime`and reported `sex`).
+      This option is especially useful for privacy protecting content information.
     type: integer
     minimum: 0
 
