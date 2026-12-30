@@ -1,7 +1,0 @@
----
-eventControls:
-  description: number of controls
-  examples:
-  - 1000
-  - 22
-  type: integer

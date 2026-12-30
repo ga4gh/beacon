@@ -23,7 +23,11 @@ jobs:
       - run: pip install mkdocs-macros-plugin
       - run: pip install pymdown-extensions
       - run: pip install mdx_gh_links
-      - run: zensical build --clean 
+      - name: Generate and check the default model reference
+        run: |
+          python bin/beacon_schema_docs.py
+          python bin/test_beacon_schema_docs.py
+      - run: zensical build --clean
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

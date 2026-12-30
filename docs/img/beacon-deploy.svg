@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 188" preserveAspectRatio="xMidYMin meet" role="img" aria-labelledby="title description">
+  <title id="title">Deploy an existing implementation</title>
+  <desc id="description">Import prepared data into B2PI or bycon. The implementation provides the Beacon API and uses MongoDB to answer requests from apps and networks.</desc>
+  <style>
+    text { font: 15px system-ui, sans-serif; fill: #405c68; text-anchor: middle }
+    .name { font-size: 19px; font-weight: 650; fill: #153c48 }
+    .link text { font-size: 14px; fill: #43616c }
+    .link path { stroke: #51848a; stroke-width: 1.8; fill: none }
+    /* Stack the nodes only when all three fit vertically, including in a standalone tab. */
+    @media (max-aspect-ratio: 7/6) {
+      #source { transform: translate(102px, 84px) scale(2) }
+      #api { transform: translate(102px, 316px) scale(2) }
+      #clients { transform: translate(102px, 548px) scale(2) }
+      #panel { x: -49px; y: -47px; width: 356px; height: 94px }
+      .icon { transform: scale(.8) }
+      .label { transform: translate(58px, -78px) }
+      .label text { text-anchor: start }
+      #import { transform: translate(360px, 180px) scale(2) }
+      #exchange { transform: translate(360px, 452px) scale(2) }
+      .link path { transform: rotate(90deg) scale(.48, .85); stroke-width: 2.4 }
+      .import-label { transform: translate(17px, 17px); text-anchor: start }
+      .request { transform: translate(18px, 26px); text-anchor: start }
+      .reply { transform: translate(-18px, -30px); text-anchor: end }
+    }
+  </style>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g id="source" transform="translate(100 62)">
+      <g class="icon" stroke="#154d57" stroke-width="2.5">
+        <ellipse cy="35" rx="45" ry="5" fill="#e1edee" stroke="none"/>
+        <rect x="-36" y="-25" width="48" height="57" rx="4" fill="#9adbd0" transform="rotate(-11 -12 3)"/>
+        <path d="M-12 -36H17L34 -19V28q0 5-5 5h-41q-5 0-5-5v-59q0-5 5-5Z" fill="#fff"/>
+        <path d="M17 -36v13q0 4 4 4h13Z" fill="#b4e8df"/>
+        <path d="M-6 -22h11M-6 -13h11M-6 -4h28M-6 6h28M-6 16h28" fill="none" stroke="#52838a"/>
+        <circle cx="-19" cy="14" r="18" fill="#e2f8f2"/>
+        <path d="M-28 4c0 12 18 7 18 20M-10 4c0 12-18 7-18 20M-26 7h14m-14 14h14" fill="none" stroke="#06786d"/>
+      </g>
+      <g class="label">
+        <text class="name" y="71">Prepared data</text>
+        <text y="95">Files or a database</text>
+      </g>
+    </g>
+    <g id="import" class="link" transform="translate(187 62)">
+      <text class="import-label" y="-12">Import</text>
+      <path d="M-30 0h60l-6 -6m6 6-6 6"/>
+    </g>
+    <g id="api" transform="translate(360 62)">
+      <rect id="panel" x="-130" y="-58" width="260" height="178" rx="18" fill="#edf8f6" stroke="#bce3dc"/>
+      <g class="icon" stroke="#154d57" stroke-width="2.5">
+        <ellipse cy="36" rx="47" ry="5" fill="#d0ebe7" stroke="none"/>
+        <path d="M-41 -18l34-19 34 19v36l-34 19-34-19Z" fill="#a0e3d6"/>
+        <path d="M-41 -18l34 19 34-19-34-19Z" fill="#e2f8f2"/>
+        <path d="M-41 -18l34 19v36l-34-19Z" fill="#64c8b7"/>
+        <path d="M-27 -26l34 19v13l7-4v-13l-34-19Z" fill="#ffc15b" stroke-width="2"/>
+        <path d="M-32 6l12 7m-12 0 7 4" fill="none" stroke-width="2"/>
+        <g transform="translate(27 17)">
+          <path d="M-19 -11v21a19 7 0 0 0 38 0v-21Z" fill="#fff"/>
+          <ellipse cy="-11" rx="19" ry="7" fill="#d6f1ec"/>
+          <path d="M-19 0a19 7 0 0 0 38 0" fill="none"/>
+        </g>
+      </g>
+      <g class="label">
+        <text class="name" y="71">B2PI or bycon</text>
+        <text y="95">Beacon API and MongoDB</text>
+      </g>
+    </g>
+    <g id="exchange" class="link" transform="translate(533 62)">
+      <text class="request" y="-21">Request</text>
+      <path d="M30 -7h-60l6 -6m-6 6 6 6M-30 7h60l-6 -6m6 6-6 6"/>
+      <text class="reply" y="35">Response</text>
+    </g>
+    <g id="clients" transform="translate(620 62)">
+      <g class="icon" stroke="#154d57" stroke-width="2.5">
+        <ellipse cy="34" rx="49" ry="5" fill="#e1edee" stroke="none"/>
+        <rect x="-38" y="-31" width="76" height="55" rx="5" fill="#fff"/>
+        <path d="M-48 24h36l3 3H9l3-3h36q-2 10-11 10h-74q-9 0-11-10Z" fill="#9adbd0"/>
+        <path d="M-20 7L0 -4l19 11M0 -4v-13" fill="none"/>
+        <circle cy="-4" r="7" fill="#ffc15b"/>
+        <circle cx="-20" cy="7" r="5" fill="#8fdacc"/>
+        <circle cx="19" cy="7" r="5" fill="#8fdacc"/>
+        <circle cy="-18" r="4" fill="#8fdacc"/>
+      </g>
+      <g class="label">
+        <text class="name" y="71">Beacon clients</text>
+        <text y="95">Apps and networks</text>
+      </g>
+    </g>
+  </g>
+</svg>

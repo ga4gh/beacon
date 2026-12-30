@@ -105,10 +105,10 @@ for novel use cases).
 
     * Beacon [Models](models.md)
 
-    * Reference Implementation [Link](https://b2ri-documentation.readthedocs.io/en/latest/)
+    * [Deploy an existing implementation](implementations-options.md#option-c) such as [B2PI](https://beacon-documentation-demo.ega-archive.org/) or [bycon](https://bycon.progenetix.org/)
         * Infrastructure requirements
         * How to install
-        * [Configuration](https://github.com/EGA-archive/beacon-2.x)
+        * [Configuration](framework.md#the-configuration)
             * Cohorts and/or Datasets
             * Entry types
             * Filtering terms

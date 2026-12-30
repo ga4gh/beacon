@@ -1,0 +1,281 @@
+/* Keep these rules local to the generated schema pages. */
+.md-typeset:has(> .schema-page) {
+  --ink: #203d45;
+  --muted: #52646e;
+  --line: #dce5e6;
+  --teal: #07695f;
+  --wash: #edf7f5;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+
+  h1 { color: var(--ink); margin-bottom: .35em; }
+  h2 { color: var(--ink); margin: 1.4em 0 .45em; font-weight: 600; }
+  a:not(.headerlink) { color: var(--teal); }
+  :is(.schema-nav, .schema-options, table, .schema-path) a { text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: .18em; }
+  :is(input, button, summary, a):focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  .schema-nav, .schema-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    align-items: baseline;
+  }
+  p:has(> .schema-path) {
+    position: sticky;
+    top: var(--md-header-height, 2.4rem);
+    z-index: 2;
+    background: white;
+    padding-block: .45rem;
+    margin: 0 0 .85rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .schema-path {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .12em .65em;
+    font-weight: 500;
+    font-size: .9em;
+  }
+  .schema-path a::after { content: "›"; color: var(--muted); margin-left: .65em; }
+  /* Leave room for the sticky header and navigation above anchor targets. */
+  h2[id^="in-"] {
+    font-size: 1.15em;
+    border-top: 1px solid var(--line);
+    padding-top: .8em;
+    scroll-margin-block-start: 5rem;
+    a:first-child::before { content: "↑ "; }
+    &:target {
+      padding: .5em .6em;
+      background: var(--wash);
+      border-color: transparent;
+      box-shadow: inset 3px 0 var(--teal);
+    }
+  }
+  section { scroll-margin-block-start: 2.5rem; }
+  :is(#examples, a[id^="field-"]) { scroll-margin-block-start: 7rem; }
+  tr:has(a:target) {
+    background: var(--wash);
+    box-shadow: inset 3px 0 var(--teal);
+  }
+  .schema-nav a, .schema-options a {
+    padding: .23em .65em;
+    font-weight: 500;
+    font-size: .9em;
+    background: var(--wash);
+    border-radius: .28rem;
+  }
+  .schema-nav a[href^="https"]::after { content: " ↗"; }
+  .schema-options { margin-top: .5em; gap: .28rem; }
+  .schema-options strong { width: 100%; color: var(--muted); font-size: .9em; }
+  .schema-options a { background: white; border: 1px solid #c9dedb; }
+  .schema-nav a:hover, .schema-options a:hover {
+    background: #d9efeb;
+    text-decoration: none;
+  }
+
+  .md-typeset__scrollwrap { margin: 0; overflow: visible; }
+  .md-typeset__table { display: block; padding: 0; width: 100%; }
+  table:not([class]) {
+    width: 100%;
+    table-layout: fixed;
+    display: table;
+    font-size: .72rem;
+    line-height: 1.55;
+    border: 1px solid var(--line);
+    border-radius: .45rem;
+    border-spacing: 0;
+    overflow: visible;
+    color: #2e404a;
+
+    th, td { padding: var(--row-padding, .58rem) var(--cell-padding, .75rem); border-color: var(--line); }
+    th {
+      padding-block: .48rem;
+      font-size: .85em;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      background: #f1f6f6;
+      color: #466067;
+    }
+    th:first-child { width: 26%; border-top-left-radius: .45rem; }
+    th:nth-child(2) { width: 21%; }
+    th:last-child { border-top-right-radius: .45rem; }
+    td:first-child > a {
+      font: 600 .97em/1.45 var(--md-code-font-family, monospace);
+      letter-spacing: -.025em;
+    }
+    td:nth-child(2) a { font-weight: 500; }
+    td:nth-child(2) code { background: none; padding: 0; color: var(--muted); }
+    code { white-space: pre-wrap; overflow-wrap: anywhere; }
+    tbody tr:hover { background: #f8fbfb; }
+    tr[hidden] { display: none; }
+  }
+  &:has(.schema-properties) table:not([class]) {
+    /* Reserve 35% for descriptions when Examples adds a fourth column. */
+    &:has(th:nth-child(4)) {
+      --cell-padding: .55rem;
+      th:first-child { width: 24%; }
+      th:nth-child(2) { width: 18%; }
+      th:nth-child(4) { width: 23%; }
+    }
+    td:nth-child(4) {
+      &:empty::before { content: "—"; color: #829399; }
+      & > code { display: block; padding: 0; background: none; color: var(--ink); }
+      & > code + code { margin-top: .2em; }
+      /* Scroll long example lists as a group and keep the collapse control visible. */
+      details.schema-more { position: relative; margin: 0; }
+      details.schema-more[open] { max-height: 15rem; overflow: auto; }
+      details.schema-more[open] > summary {
+        position: sticky;
+        top: 0;
+        width: 100%;
+        background: var(--md-default-bg-color);
+      }
+      details.schema-more > code { max-height: none; }
+    }
+    td > .schema-options a { padding: 0; border: 0; background: none; font-size: 1em; }
+    td > .schema-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(12em, 100%), 1fr)); }
+    /* The Type column names the keyword. Keep its explanation for screen readers. */
+    td > .schema-options > strong { position: absolute; clip-path: inset(50%); width: 1px; }
+    details.schema-more > summary { color: var(--muted); font-weight: 400; }
+    details.schema-more > summary:hover { color: var(--teal); }
+  }
+  &:has(> #beacon-terms) table {
+    --row-padding: .53rem;
+    th:first-child { width: 33%; }
+    th:nth-child(2) { width: 15%; }
+    td { vertical-align: middle; }
+    td:nth-child(3) a { color: #405969; }
+  }
+
+  .schema-field, .schema-definition, .schema-required, .schema-optional {
+    display: block;
+    width: fit-content;
+    font-size: .82em;
+    font-weight: 550;
+    padding: .12em .53em;
+    border-radius: .22rem;
+    background: #f0f3f5;
+    color: var(--muted);
+  }
+  .schema-required, .schema-optional { margin-top: .35em; }
+  .schema-required { background: #d8f3eb; color: #095d50; }
+  .schema-definition { background: #efedfa; color: #584589; }
+  .schema-hint { display: block; font-size: .9em; color: var(--muted); margin-top: .4em; }
+  .schema-hint code { font-size: 1em; margin-left: .25em; }
+
+  /* Use the theme's disclosure arrow without its full admonition box. */
+  details.schema-more {
+    margin: .35em 0 0;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    font-size: 1em;
+    & > summary {
+      margin: 0;
+      padding: 0 0 0 1.15em;
+      width: fit-content;
+      font-size: .94em;
+      font-weight: 550;
+      background: none;
+      color: var(--teal);
+      border: none;
+    }
+    & > summary::before { display: none; }
+    & > summary::after { left: -.15em; top: .05em; width: 1.4em; height: 1.4em; }
+    & > code, .schema-hint code.schema-json {
+      display: block;
+      margin: .4em 0;
+      padding: .6em;
+      max-height: 16rem;
+      overflow: auto;
+    }
+  }
+
+  .schema-toolbar, .schema-kinds, .schema-initials {
+    display: flex;
+    align-items: center;
+    gap: .15rem;
+  }
+  .schema-toolbar {
+    padding-block: .35rem .7rem;
+    background: white;
+    gap: .65rem;
+    flex-wrap: wrap;
+    font-size: .69rem;
+    color: var(--muted);
+    position: sticky;
+    top: var(--md-header-height, 2.4rem);
+    z-index: 1;
+
+    input {
+      flex: 1 1 12rem;
+      min-width: 0;
+      height: 2rem;
+      border: 1px solid #b9cbce;
+      color: var(--ink);
+      padding: 0 .5rem 0 1.85rem;
+      border-radius: .38rem;
+      background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23556e76' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") .6rem center / .9rem no-repeat;
+    }
+    button {
+      font-weight: 500;
+      border-radius: .28rem;
+      padding: .32rem .55rem;
+      white-space: nowrap;
+    }
+    button:hover { color: var(--teal); background: #deefed; }
+    button[aria-pressed=true] { color: white; background: var(--teal); }
+  }
+  /* Give breadcrumbs the sticky position when both controls are present. */
+  &:has(.schema-path) .schema-toolbar { position: static; }
+  .schema-kinds { padding: .16rem; background: #f0f4f4; border-radius: .42rem; }
+  .schema-kinds span { margin-left: .4em; font-variant-numeric: tabular-nums; }
+  .schema-initials { width: 100%; flex-wrap: wrap; }
+  .schema-initials button { flex: auto; padding: .22rem .32rem; }
+  .schema-message:not(:empty) { padding: 1rem 0; color: var(--muted); }
+  .schema-message button { color: var(--teal); text-decoration: underline; }
+}
+
+/* Stack rows when sidebars or a small screen leave too little room for columns. */
+@container (width < 34rem) {
+  .md-typeset:has(> .schema-page) table:not([class]) {
+    display: block;
+    thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    tbody { display: block; }
+    tbody tr {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .45rem;
+      padding: .75rem;
+    }
+    tr + tr { border-top: 1px solid var(--line); }
+    tbody tr td { max-width: 100%; padding: 0; border: none; }
+    td:nth-child(n+3) { flex-basis: 100%; }
+    td:nth-child(4):empty { display: none; }
+    td:nth-child(4):has(> code)::before {
+      content: "Examples";
+      color: var(--muted);
+      font-size: .9em;
+    }
+    td:nth-child(4):has(> code:only-child)::before { content: "Example"; }
+  }
+  .md-typeset:has(> .schema-page) h2[id^="in-"] { scroll-margin-block-start: 7rem; }
+  .md-typeset:has(> .schema-page) .schema-toolbar {
+    /* Let wrapped filters scroll away so results stay in view. */
+    position: static;
+    .schema-kinds { width: 100%; }
+    .schema-kinds button { flex: 1; padding-inline: .2em; }
+    .schema-initials button { min-width: 1.55rem; }
+  }
+  .md-typeset:has(> .schema-page) > .tabbed-set .tabbed-labels { margin-inline: 0; max-width: 100%; }
+}
+
+@media print {
+  .md-typeset .schema-toolbar { display: none; }
+}

@@ -2,3 +2,7 @@ site
 .DS_Store
 models/.DS_Store
 /.vs
+/.cache/
+/.schema-cache/
+/docs/schemas-md/
+__pycache__/

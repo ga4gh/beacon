@@ -33,23 +33,24 @@ nav:
             - REST API: rest-api
         - Data Aggregations: aggregations
     - 'Creating Beacons':
-        - Implementations Options: implementations-options
+        - Implementation Options: implementations-options.md
         - Implementation Examples:
-            - Reference Implementation &#8599;: https://b2ri-documentation.readthedocs.io/en/latest/
+            - B2PI &#8599;: https://beacon-documentation-demo.ega-archive.org/
+            - bycon &#8599;: https://bycon.progenetix.org/
             - Others: other-implementations
         - Standards Integration: formats-standards
         - Filters: filters
         - Framework: framework  
         - Beacon Data Model: models
         - Default Schemas:
-            - Terms Index: schemas-md/beacon_terms
-            - Analyses: schemas-md/analyses_defaultSchema
-            - Biosamples: schemas-md/biosamples_defaultSchema
-            - Cohorts: schemas-md/cohorts_defaultSchema
-            - Datasets: schemas-md/datasets_defaultSchema
-            - Genomic Variations: schemas-md/genomicVariations_defaultSchema
-            - Individuals: schemas-md/individuals_defaultSchema
-            - Runs: schemas-md/runs_defaultSchema
+            - Terms Index: schemas-md/beacon_terms.md
+            - Analyses: schemas-md/analyses_defaultSchema.md
+            - Biosamples: schemas-md/biosamples_defaultSchema.md
+            - Cohorts: schemas-md/cohorts_defaultSchema.md
+            - Datasets: schemas-md/datasets_defaultSchema.md
+            - Genomic Variations: schemas-md/genomicVariations_defaultSchema.md
+            - Individuals: schemas-md/individuals_defaultSchema.md
+            - Runs: schemas-md/runs_defaultSchema.md
     - Beacon Development:
         - How to Contribute: contribute
         - Repository and Branch Organization: code-organization
@@ -58,7 +59,8 @@ nav:
 
 #<--------------------------- / Navigation ----------------------------------->#
 
-extra_css: [css/theme_overrides.css]
+extra_css: [css/theme_overrides.css, css/schema_reference.css]
+extra_javascript: [js/schema_reference.js]
 
 plugins:
   - search
@@ -102,6 +104,7 @@ theme:
     icon:
         repo: fontawesome/brands/github-alt 
     features:
+        - content.code.copy
         - content.tabs.link
         - search.highlight
         - search.share
