@@ -24,11 +24,11 @@ such as CNV query options or handover data delivery.
 * [`bycon`](https://github.com/progenetix/bycon/) Python-based full stack API / middleware (documentation [here](https://bycon.progenetix.org/))
 * [`progenetix-web`](https://github.com/progenetix/progenetix-web/) React based front-end (modular for Beacon instances as well as the whole Progenetix UI)
 
-##### Link: [Documentation page](https://docs.progenetix.org/beaconplus/#beacon-v2-path-examples-in-progenetix) for Progenetix REST paths
+##### Link: [Documentation page](https://docs.cancercelllines.org/common/beacon-api/#beacon-v2-path-examples-in-progenetix) for Progenetix REST paths
 
 ### Cafe Variome
 
-##### Link: [Cafe Variome](https://beaconv2.cafevariome.org/form)
+##### Link: [Café Variome Beacon v2 endpoints](https://www.cafevariome.org/v4docs/docs/beacon/beacon-endpoints/)
 
 ### CNAG Beacon v2 API
 

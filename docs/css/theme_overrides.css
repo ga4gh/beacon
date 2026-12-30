@@ -60,3 +60,17 @@ li li li {
   display: flex;
   justify-content: center;
 }
+
+/* Give the implementation SVGs a taller viewport to stack the steps on phones. */
+.md-typeset img.beacon-diagram {
+    display: block;
+    width: 100%;
+    margin-inline: auto;
+}
+
+@media screen and (max-width: 39em) {
+    .md-typeset img.beacon-diagram {
+        max-width: 23rem;
+        aspect-ratio: 360 / 316;
+    }
+}

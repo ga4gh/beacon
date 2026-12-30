@@ -1,56 +1,67 @@
 !!! Important
-    As previously described, **Beacon is an specification** for sharing/discovery of data. Thus, _a priori_, it has nothing to do with any particular software, database or computer language.
+    **Beacon is a specification** for data discovery and sharing. It does not
+    require any particular software, database or programming language.
 
-# Which are the implementation options?
+# Implementation options { #which-are-the-implementation-options }
 
-Two elements are needed to implement (or "light") a Beacon: 
+You can [build your own Beacon API](#option-a) or
+[deploy an existing implementation](#option-c).
+The technologies shown in the diagrams are examples.
 
-1. An internal **database** (where the biological data are stored).
-    - Alternative implementations have been developed without databases, e.g.
-      through directly parsing a VCF file upon invoking a servlet script.
-2. A **REST API** that provides a standardized way to send queries and receive responses (containing yes/no, counts or data).
+To implement (or "light") a Beacon, you need two things.
 
-In this section we are going to present three implementation options, going from no
-involvement to support from [CRG](https://www.crg.eu) or [SIB members](http://baudisgroup.org)
-to full delegation to existing software projects.
+1. A **data source**, such as an internal database.
+    - Some Beacons run **without a database**. For example, a servlet can read
+      a VCF file directly when it receives a query.
+2. A **[REST API](rest-api.md)** that accepts queries and returns [yes/no answers, counts or records](beacon-flavours.md).
 
-## Option A
+<!-- Keep the 2022 bookmarks. The former pilot option pointed readers to deployment. -->
 
-![Option A](img/option-A.png)
+## Build your own Beacon API { #option-a }
 
-Let's say that you have your data organized and structured in a database (e.g.
-[SQL](https://en.wikipedia.org/wiki/SQL) or [NoSQL](https://en.wikipedia.org/wiki/NoSQL)
-which may or may not have an internal layer to get access to it). Let's also say that you have the resources (and knowledge) to read the "instructions" (i.e., Beacon specification) to build an API on top of your existing solution. If that's your case,
-then this is the option for you. You are one of what we call **Beacon API implementers**, e.g.:
+![A custom Beacon API queries your existing data and answers requests from apps and networks. Example technologies include PostgreSQL, MongoDB, Python with FastAPI and Rust with axum.](img/beacon-build.svg){ .beacon-diagram }
 
- * [European Genome-Phenome Archive Beacon](https://ga4gh-approval-beacon.ega-archive.org/api/info)
- * [Progenetix](https://progenetix.org) and [cancercelllines.org](https://cancercelllines.org) genomics resources
-   powered by the [`bycon` Python stack](https://bycon.progenetix.org)
- * [Cafe Variome](https://beaconv2.cafevariome.org/form)
- * [Fundacion Progreso y Salud Beacon v2 API](https://csvs-beacon.clinbioinfosspa.es/csvs/ga4ghbeacon/v2/api/)
- * [CNAG Beacon v2 API](https://playground.rd-connect.eu/beacon2/api)
+Let's say you already have your data organized in a [SQL](https://en.wikipedia.org/wiki/SQL)
+or [NoSQL](https://en.wikipedia.org/wiki/NoSQL) database and your team has the
+resources and expertise to develop a REST API. You can use the Beacon specification
+to build an API on top of your existing infrastructure.
 
-## Option B
+Teams that develop or extend a Beacon API are **Beacon API implementers**.
 
-![Option B](img/option-B.png)
+**Public API examples**
 
-Let's say that you have a solution to organize your data but you don't have the
-resources (or knowledge) to implement a Beacon API yourself. In some pilot studies,
-[CRG](https://www.crg.eu) or [SIB members](http://baudisgroup.org) have been helping individual institutions to build their
-Beacon v2 API. However, this option is not practical and does not scalate well
-so you may want to check **Option C**.
+These endpoints return JSON with the Beacon’s name, API version and the
+organization that runs it.
 
+* [BioData.pt development Beacon](https://beacon.biodata.pt/api/info/) (Portugal)
+* [CNAG Beacon v2 API at RD-Connect](https://playground.rd-connect.eu/beacon2/api) (Spain)
+* [Progenetix Cancer Genomics Beacon+](https://progenetix.org/beacon/) (Switzerland)
+* [GDI test Beacon at NBIS](https://staging-beacon.gdi.nbis.se/api) (Sweden)
 
-## Option C
+**Projects and documentation**
 
-![Option C](img/option-C.png)
+* [European Genome-Phenome Archive Beacon](https://ega-archive.org/about/projects-and-funders/beacon/)
+  and its [Allele Frequency Browser](https://af-beacon.ega-archive.org/)
+* [Progenetix](https://progenetix.org/) and [cancercelllines.org](https://docs.cancercelllines.org/common/beacon-api/),
+  two genomics resources powered by the [`bycon` Python stack](https://bycon.progenetix.org/)
+* [Café Variome’s Beacon v2 endpoints](https://www.cafevariome.org/v4docs/docs/beacon/beacon-endpoints/)
+* [Collaborative Spanish Variant Server (CSVS)](https://csvs.clinbioinfosspa.es/) at Fundación Progreso y Salud
+* [Serverless Beacon (sBeacon)](https://digitalonehealth.csiro.au/serverless-beacon/) from CSIRO (Australia)
 
-Let's say that you have your data _somewhat_ structured (you may have Excel files, PDFs, VCFs... or maybe a SQL database, or an [EHR](https://en.wikipedia.org/wiki/Electronic_health_record) solution with phenoclinic information). 
+<span id="option-b"></span>
 
-You want to "beaconize" your data to be part of a larger ecosystem, but you're unsure
-where to start, and/or don't want to invest a lot of resources because you are still
-unsure if the whole thing will pay off. There are some existing solutions with some level
-of maturity, ready for deployment (but adjustment to individual input data might be needed):
+## Deploy an existing implementation { #option-c }
+
+![You import prepared data into B2PI or bycon. The deployed Beacon API uses MongoDB to answer requests from apps and networks.](img/beacon-deploy.svg){ .beacon-diagram }
+
+Let's say you have metadata in spreadsheets, genomic variants in VCF files or
+records in a relational database. You may also have data stored in a clinical
+data model such as [OMOP CDM](https://ohdsi.github.io/CommonDataModel/).
+
+You want to “beaconize” your data and become part of a larger ecosystem, but you're
+unsure where to start or would prefer to avoid developing an API from scratch.
+
+Several existing software projects can help you prepare your data and deploy a Beacon.
 
 * The team at [CRG](https://www.crg.eu) provides the [**CRG  Beacon v2 Production Implementation (B2PI)**](https://beacon-documentation-demo.ega-archive.org).
 * The [Computational Oncogenomics Group at UZH &  SIB](https://baudisgroup.org) provides
@@ -59,8 +70,14 @@ of maturity, ready for deployment (but adjustment to individual input data might
   associated packages e.g. for [containerized deployment](https://codeberg.org/Progenetix/bycontainer)
   [extended functionality](https://codeberg.org/Progenetix/byconplus) (CNV integration, plotting...)
   and [web frontend generation](https://codeberg.org/Progenetix/beaconplus-web).
-
-
+* The [CNAG Biomedical Informatics](https://github.com/CNAG-Biomedical-Informatics) laboratory
+  develops tools to prepare JSON files in Beacon Friendly Format (BFF) for import
+  into the database behind a Beacon API.
+  [BFFtools](https://cnag-biomedical-informatics.github.io/bfftools/)
+  (formerly `beacon2-ri-tools`) converts and validates metadata and genomic variants.
+  [Convert-Pheno](https://cnag-biomedical-informatics.github.io/convert-pheno/)
+  converts clinical and phenotypic data from sources such as Phenopackets and OMOP CDM.
 
 !!! Important
-    People that download and install _B2RI_ or another pre-packaged solution are named **Beacon deployers**.
+    People who install and configure existing implementations, such as B2PI or bycon,
+    are called **Beacon deployers**.
