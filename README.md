@@ -10,6 +10,7 @@ This repository is a unified repository representing the different parts of the 
     - authoritive source already in this repository [`/docs`](docs)
     - rendered version through [docs.genomebeacons.org](https://docs.genomebeacons.org)
     - Please note that edits to the documentation (and document generation) happens on/from the [website-docs](https://github.com/ga4gh/beacon/tree/website-docs) branch!
+    - [Preview the schema reference locally](bin/README.md#convert-json-to-markdown)
 
 As with other schema projects, here we separate between the schema source files (in `src`; JSON-Schema written in YAML) and the generated versions for referencing. The current setup allows already the direct referencing of the generated JSON schemas. Examples:
 
@@ -138,7 +139,7 @@ There is a set of tools in [`/bin`](./bin/) to facilitate the conversion. ATM, a
 ## Directory structure
 
 ```
-|-docs          Contain the source (Markdown) for the mkdocs generated documentation
+|-docs          Markdown sources for Zensical, including schemas-md generated at build time
 |
 |- framework
 |   |
@@ -158,6 +159,10 @@ There is a set of tools in [`/bin`](./bin/) to facilitate the conversion. ATM, a
     |
     |- beaconYamler.py    conversion app
     |
-    |- config.yaml        text replacements and options
+    |- config/beaconYamler.yaml    text replacements and options
+    |
+    |- beacon_schema_docs.py       generates the default model reference
+    |
+    |- test_beacon_schema_docs.py  checks the reference before publication
 ```
 
